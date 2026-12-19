@@ -304,7 +304,7 @@ const HeroMainImage = () => {
           className="rounded-2xl object-contain hidden dark:block"
         />
         <Image
-          src="/images/banner_image.png"
+          src="/images/banner_image_light.png"
           alt="Network Illustration"
           width={1536}
           height={1024}
