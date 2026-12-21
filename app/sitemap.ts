@@ -1,4 +1,4 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
 const BASE = "https://capsyncpro.com";
 
@@ -10,6 +10,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/about`,                               lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/broker`,                              lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/autoguard`,                           lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+
+    { url: `${BASE}/copy-trading`,                        lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/smart-portfolio`,                     lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/pro-investor`,                        lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    ...["stocks", "crypto", "etfs", "indices", "commodities", "currencies"].map((m) => ({
+      url: `${BASE}/markets/${m}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7,
+    })),
+    { url: `${BASE}/contact-us`,                          lastModified: now, changeFrequency: "yearly",  priority: 0.6 },
+    { url: `${BASE}/careers`,                             lastModified: now, changeFrequency: "monthly", priority: 0.5 },
 
     // ── Leaders / Affiliates ──
     { url: `${BASE}/leader`,                              lastModified: now, changeFrequency: "monthly", priority: 0.7 },

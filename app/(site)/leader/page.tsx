@@ -1,9 +1,11 @@
-﻿"use client";
+"use client";
 
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import Link from "next/link";
 import PagePreloader from "@/components/PagePreloader";
+import CTASection from "@/components/site/CTASection";
+import { PageHero, PrimaryButton, GhostButton } from "@/components/site/ui";
 import { useState } from "react";
 import Image from "next/image";
 
@@ -79,52 +81,35 @@ export default function BecomeALeader() {
     <PagePreloader>
       <Navbar />
       <main className="pt-16 lg:pt-20">
-        {/* Hero Section - img1 */}
-        <section className="py-16 lg:py-24 px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-              Become a Leader with{" "}
-              <span className="bg-gradient-to-r from-blue-700 via-blue-600 to-blue-400 bg-clip-text text-transparent">
-                CapsyncPro
-              </span>
-            </h1>
-            <p className="text-gray-500 dark:text-gray-400 leading-relaxed mb-8 max-w-2xl mx-auto text-sm lg:text-base">
-              CapsyncPro is one of the most transparent social trading platforms
-              in the world, where our goal is to support investors and traders
-              in their investment goals. Our Leader Program is open for
-              individual traders who possess trading skills. Become a Leader
-              today by sharing profitable signals and strategies without
-              investors, to follow these and earn additional income.
-            </p>
-            <Link
-              href="/register"
-              className="inline-block bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:shadow-xl hover:shadow-blue-600/25 hover:-translate-y-0.5"
-            >
-              Create account &rarr;
-            </Link>
-          </div>
-        </section>
+        <PageHero
+          eyebrow="Leader Program"
+          accent="violet"
+          title="Become a Leader with"
+          highlight="CapsyncPro"
+          subtitle="CapsyncPro is one of the most transparent social trading platforms in the world, where our goal is to support investors and traders in their investment goals. Our Leader Program is open for individual traders who possess trading skills. Become a Leader today by sharing profitable signals and strategies without investors, to follow these and earn additional income."
+        >
+          <PrimaryButton href="/register">Create account</PrimaryButton>
+          <GhostButton href="/leader-guide" dark>Read the Leader Guide</GhostButton>
+        </PageHero>
 
-        {/* Divider */}
-        <div className="border-t border-gray-200 dark:border-white/10" />
 
         {/* What Does a Leader Do? - img2 */}
-        <section className="py-16 lg:py-24 px-6">
+        <section className="py-16 lg:py-24 px-6 bg-white dark:bg-[#070b16]">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 dark:text-white mb-12 text-center">
-              What Does a Leader Do?
+            <h2 className="text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mb-12 text-center">
+              What Does a <span className="cs-text-ocean">Leader Do?</span>
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
               {/* Tabs */}
-              <div className="rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
+              <div className="rounded-3xl bg-slate-50 p-2 ring-1 ring-gray-200/80 dark:bg-white/[0.03] dark:ring-white/10 space-y-1">
                 {leaderTabs.map((tab, index) => (
                   <button
                     key={tab.label}
                     onClick={() => setActiveTab(index)}
-                    className={`w-full text-left px-6 py-5 text-base font-medium transition-all duration-200 border-b border-gray-200 dark:border-white/10 last:border-b-0 ${
+                    className={`w-full text-left px-6 py-5 text-base font-semibold rounded-2xl transition-all duration-200 ${
                       activeTab === index
-                        ? "bg-blue-50 dark:bg-blue-500/10 text-[var(--primary)]"
-                        : "bg-white dark:bg-transparent text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5"
+                        ? "bg-[linear-gradient(120deg,#2563eb,#4f46e5)] text-white shadow-lg shadow-blue-600/25"
+                        : "text-gray-600 dark:text-gray-400 hover:bg-white dark:hover:bg-white/5"
                     }`}
                   >
                     {tab.label}
@@ -133,8 +118,11 @@ export default function BecomeALeader() {
               </div>
 
               {/* Content */}
-              <div>
-                <h3 className="text-xl lg:text-2xl font-bold text-gray-900 dark:text-white mb-4 leading-snug">
+              <div key={activeTab} className="cs-rise rounded-3xl bg-gradient-to-br from-violet-50 via-white to-blue-50 p-8 ring-1 ring-violet-100 dark:from-violet-500/10 dark:via-transparent dark:to-blue-500/10 dark:ring-white/10 lg:p-10">
+                <span className="inline-flex items-center gap-2 rounded-full bg-violet-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+                  {leaderTabs[activeTab].label}
+                </span>
+                <h3 className="mt-4 text-xl lg:text-2xl font-bold text-gray-900 dark:text-white mb-4 leading-snug">
                   {leaderTabs[activeTab].heading}
                 </h3>
                 <p className="text-gray-500 dark:text-gray-400 leading-relaxed mb-6 text-sm lg:text-base">
@@ -151,22 +139,20 @@ export default function BecomeALeader() {
           </div>
         </section>
 
-        {/* Divider */}
-        <div className="border-t border-gray-200 dark:border-white/10" />
 
-        {/* How to Become a Leader in 3 Simple Steps - img3 */}
-        <section className="py-16 lg:py-24 px-6 bg-blue-50/60 dark:bg-white/[0.02]">
+        {/* How to Become a Leader in <span className="cs-text-ocean">3 Simple Steps</span> - img3 */}
+        <section className="relative overflow-hidden py-16 lg:py-24 px-6 bg-[#f5f3ff] dark:bg-[#0f0d24]">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 dark:text-white mb-16 text-center">
-              How to Become a Leader in 3 Simple Steps
+              How to Become a Leader in <span className="cs-text-ocean">3 Simple Steps</span>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 mb-12">
               {/* Step 1 */}
-              <div className="text-center">
+              <div className="text-center rounded-3xl bg-white p-8 shadow-[0_20px_50px_-30px_rgba(76,29,149,0.45)] dark:bg-white/[0.04]">
                 <div className="flex justify-center mb-6">
-                  <div className="w-12 h-12 rounded-full border-2 border-[var(--primary)] flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg flex items-center justify-center">
                     <svg
-                      className="w-5 h-5 text-[var(--primary)]"
+                      className="w-6 h-6 text-white"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -190,11 +176,11 @@ export default function BecomeALeader() {
               </div>
 
               {/* Step 2 */}
-              <div className="text-center">
+              <div className="text-center rounded-3xl bg-white p-8 shadow-[0_20px_50px_-30px_rgba(76,29,149,0.45)] dark:bg-white/[0.04]">
                 <div className="flex justify-center mb-6">
-                  <div className="w-12 h-12 rounded-full border-2 border-[var(--primary)] flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 shadow-lg flex items-center justify-center">
                     <svg
-                      className="w-5 h-5 text-[var(--primary)]"
+                      className="w-6 h-6 text-white"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -219,11 +205,11 @@ export default function BecomeALeader() {
               </div>
 
               {/* Step 3 */}
-              <div className="text-center">
+              <div className="text-center rounded-3xl bg-white p-8 shadow-[0_20px_50px_-30px_rgba(76,29,149,0.45)] dark:bg-white/[0.04]">
                 <div className="flex justify-center mb-6">
-                  <div className="w-12 h-12 rounded-full border-2 border-[var(--primary)] flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-lg flex items-center justify-center">
                     <svg
-                      className="w-5 h-5 text-[var(--primary)]"
+                      className="w-6 h-6 text-white"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -260,17 +246,17 @@ export default function BecomeALeader() {
         </section>
 
         {/* Trading Platforms - img4 + img5 */}
-        <section className="py-16 lg:py-24 px-6">
+        <section className="py-16 lg:py-24 px-6 bg-[#eef4ff] dark:bg-[#0a1226]">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 dark:text-white mb-16 text-center">
-              Trading Platforms
+            <h2 className="text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mb-16 text-center">
+              Trading <span className="cs-text-ocean">Platforms</span>
             </h2>
 
             {/* MT4 & MT5 */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 mb-12">
               {/* MT4 */}
               <div>
-                <div className="aspect-video rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-6 overflow-hidden border border-gray-200 dark:border-white/10">
+                <div className="aspect-video rounded-3xl bg-white dark:bg-[#0e1833] flex items-center justify-center mb-6 overflow-hidden shadow-[0_20px_50px_-30px_rgba(37,99,235,0.5)] ring-1 ring-blue-100 dark:ring-white/10">
                   {imageErrors["mt4"] ? (
                     <span className="text-gray-400 text-sm">
                       MT4 Platform Image
@@ -305,7 +291,7 @@ export default function BecomeALeader() {
 
               {/* MT5 */}
               <div>
-                <div className="aspect-video rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-6 overflow-hidden border border-gray-200 dark:border-white/10">
+                <div className="aspect-video rounded-3xl bg-white dark:bg-[#0e1833] flex items-center justify-center mb-6 overflow-hidden shadow-[0_20px_50px_-30px_rgba(37,99,235,0.5)] ring-1 ring-blue-100 dark:ring-white/10">
                   {imageErrors["mt5"] ? (
                     <span className="text-gray-400 text-sm">
                       MT5 Platform Image
@@ -336,13 +322,13 @@ export default function BecomeALeader() {
             </div>
 
             {/* Divider within section */}
-            <div className="border-t border-gray-200 dark:border-white/10 my-12" />
+            <div className="my-12 h-px bg-gradient-to-r from-transparent via-blue-300 to-transparent dark:via-blue-500/30" />
 
             {/* XOH & ActTrader */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
               {/* XOH */}
               <div>
-                <div className="aspect-video rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-6 overflow-hidden border border-gray-200 dark:border-white/10">
+                <div className="aspect-video rounded-3xl bg-white dark:bg-[#0e1833] flex items-center justify-center mb-6 overflow-hidden shadow-[0_20px_50px_-30px_rgba(37,99,235,0.5)] ring-1 ring-blue-100 dark:ring-white/10">
                   {imageErrors["xoh"] ? (
                     <span className="text-gray-400 text-sm">
                       XOH Platform Image
@@ -374,7 +360,7 @@ export default function BecomeALeader() {
 
               {/* ActTrader */}
               <div>
-                <div className="aspect-video rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-6 overflow-hidden border border-gray-200 dark:border-white/10">
+                <div className="aspect-video rounded-3xl bg-white dark:bg-[#0e1833] flex items-center justify-center mb-6 overflow-hidden shadow-[0_20px_50px_-30px_rgba(37,99,235,0.5)] ring-1 ring-blue-100 dark:ring-white/10">
                   {imageErrors["acttrader"] ? (
                     <span className="text-gray-400 text-sm">
                       ActTrader Platform Image
@@ -406,15 +392,15 @@ export default function BecomeALeader() {
           </div>
         </section>
 
-        {/* Divider */}
-        <div className="border-t border-gray-200 dark:border-white/10" />
 
         {/* Reasons to Become a Leader - img6 */}
-        <section className="py-16 lg:py-24 px-6">
-          <div className="max-w-6xl mx-auto">
+        <section className="relative overflow-hidden py-16 lg:py-24 px-6 bg-[#05070f]">
+          <div aria-hidden className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-blue-600/25 blur-[130px]" />
+          <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-violet-600/20 blur-[130px]" />
+          <div className="relative max-w-6xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12">
-              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white max-w-md leading-tight">
-                Reasons to Become a Leader with CapsyncPro
+              <h2 className="text-3xl lg:text-4xl font-bold text-white max-w-md leading-tight">
+                Reasons to Become a Leader with <span className="cs-text-aurora">CapsyncPro</span>
               </h2>
               <Link
                 href="/register"
@@ -425,43 +411,43 @@ export default function BecomeALeader() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] backdrop-blur-sm p-8">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+              <div className="rounded-3xl border border-white/[0.08] bg-white/[0.04] p-8 transition-colors hover:bg-white/[0.07]">
+                <h3 className="text-xl font-bold text-white mb-3">
                   No Hidden Costs and No Monthly Payout Limits
                 </h3>
-                <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+                <p className="text-slate-400 text-sm leading-relaxed">
                   There are no costs when you become a Leader and there are also
                   no limits to payout support. You only pay your day-to-day for
                   the commission you earn.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] backdrop-blur-sm p-8">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+              <div className="rounded-3xl border border-white/[0.08] bg-white/[0.04] p-8 transition-colors hover:bg-white/[0.07]">
+                <h3 className="text-xl font-bold text-white mb-3">
                   Broker-Agnostic Platform
                 </h3>
-                <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+                <p className="text-slate-400 text-sm leading-relaxed">
                   Our platform works with multiple regulated brokers worldwide.
                   You can choose the one that suits you most and start your
                   journey with the investments.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] backdrop-blur-sm p-8">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+              <div className="rounded-3xl border border-white/[0.08] bg-white/[0.04] p-8 transition-colors hover:bg-white/[0.07]">
+                <h3 className="text-xl font-bold text-white mb-3">
                   Verified Track Record
                 </h3>
-                <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+                <p className="text-slate-400 text-sm leading-relaxed">
                   All Leaders are verified and all our trading strategies and
                   positions are monitored in real-time to ensure for integrity.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] backdrop-blur-sm p-8">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+              <div className="rounded-3xl border border-white/[0.08] bg-white/[0.04] p-8 transition-colors hover:bg-white/[0.07]">
+                <h3 className="text-xl font-bold text-white mb-3">
                   Dedicated Leaders Desk
                 </h3>
-                <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+                <p className="text-slate-400 text-sm leading-relaxed">
                   We provide you with a live chat for traders and a dedicated
                   VIP and support number.
                 </p>
@@ -470,15 +456,13 @@ export default function BecomeALeader() {
           </div>
         </section>
 
-        {/* Divider */}
-        <div className="border-t border-gray-200 dark:border-white/10" />
 
         {/* FAQ Section - img7 */}
         <section className="py-16 lg:py-24 px-6">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-                Your Questions, answered
+                Your Questions, <span className="cs-text-ocean">answered</span>
               </h2>
               <p className="text-gray-500 dark:text-gray-400 text-sm lg:text-base max-w-xl mx-auto">
                 Have questions about being a Leader? Find answers to the most
@@ -490,7 +474,7 @@ export default function BecomeALeader() {
               {faqItems.map((faq, index) => (
                 <div
                   key={index}
-                  className="rounded-xl border border-gray-200 dark:border-white/10 bg-blue-50/50 dark:bg-white/[0.03] overflow-hidden"
+                  className="rounded-2xl border border-gray-200/80 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] overflow-hidden transition-shadow hover:shadow-[0_16px_40px_-24px_rgba(37,99,235,0.4)]"
                 >
                   <button
                     onClick={() => setOpenFaq(openFaq === index ? null : index)}
@@ -509,7 +493,7 @@ export default function BecomeALeader() {
                   </button>
                   <div
                     className={`overflow-hidden transition-all duration-300 ${
-                      openFaq === index ? "max-h-40" : "max-h-0"
+                      openFaq === index ? "max-h-72" : "max-h-0"
                     }`}
                   >
                     <p className="px-6 pb-5 text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
@@ -522,6 +506,7 @@ export default function BecomeALeader() {
           </div>
         </section>
 
+        <CTASection />
         <Footer />
       </main>
     </PagePreloader>

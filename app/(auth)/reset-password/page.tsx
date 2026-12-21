@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect, Suspense } from "react";
 import { useForm } from "react-hook-form";
@@ -176,7 +176,7 @@ function ResetPasswordContent() {
 
           <div className="space-y-3">
             <Link href="/forgot-password">
-              <Button className="w-full bg-blue-800 hover:bg-blue-700 mb-4">
+              <Button className="w-full bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25 mb-4">
                 Request New Reset Link
               </Button>
             </Link>
@@ -218,7 +218,7 @@ function ResetPasswordContent() {
 
           <div className="pt-4">
             <Link href="/login">
-              <Button className="w-full bg-blue-800 hover:bg-blue-700">
+              <Button className="w-full bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25">
                 Continue to Login
               </Button>
             </Link>
@@ -265,7 +265,7 @@ function ResetPasswordContent() {
               id="new_password"
               type={showPassword ? "text" : "password"}
               {...register("new_password")}
-              className={`peer w-full border rounded-md px-3 pt-5 pb-2 bg-white dark:bg-[#1e3a5f]/50 text-black dark:text-white focus:outline-none transition-all ${
+              className={`peer w-full border rounded-xl px-3.5 pt-5 pb-2 bg-white dark:bg-white/[0.04] text-black dark:text-white focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 transition-all ${
                 errors.new_password
                   ? "border-red-500"
                   : "border-gray-300 dark:border-gray-600/50"
@@ -302,7 +302,7 @@ function ResetPasswordContent() {
               id="confirm_password"
               type={showConfirmPassword ? "text" : "password"}
               {...register("confirm_password")}
-              className={`peer w-full border rounded-md px-3 pt-5 pb-2 bg-white dark:bg-[#1e3a5f]/50 text-black dark:text-white focus:outline-none transition-all ${
+              className={`peer w-full border rounded-xl px-3.5 pt-5 pb-2 bg-white dark:bg-white/[0.04] text-black dark:text-white focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 transition-all ${
                 errors.confirm_password
                   ? "border-red-500"
                   : "border-gray-300 dark:border-gray-600/50"
@@ -336,7 +336,7 @@ function ResetPasswordContent() {
           <Button
             disabled={loading}
             type="submit"
-            className="w-full py-6 bg-blue-800 hover:bg-blue-700 text-white rounded-md"
+            className="w-full py-6 bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25 text-white rounded-xl"
           >
             {!loading ? (
               <span>Reset Password</span>

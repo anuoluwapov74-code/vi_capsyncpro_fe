@@ -828,3 +828,139 @@ a:focus-visible {
     @apply bg-background text-foreground;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   CAPSYNCPRO SITE DESIGN SYSTEM (marketing + auth pages only)
+   Prefixed cs- so the dashboard is unaffected.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Faint blueprint grids, faded at the edges */
+.cs-grid-light {
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+.cs-grid-dark {
+  background-image:
+    linear-gradient(rgba(148, 163, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 78%);
+}
+.cs-dots-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Gradient text */
+.cs-text-aurora {
+  background: linear-gradient(100deg, #60a5fa 0%, #818cf8 40%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cs-text-ocean {
+  background: linear-gradient(100deg, #2563eb 0%, #4f46e5 50%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .cs-text-ocean {
+  background: linear-gradient(100deg, #60a5fa 0%, #a5b4fc 50%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Gradient hairline border for premium cards: wrap content in .cs-gborder */
+.cs-gborder {
+  position: relative;
+  border-radius: 1.25rem;
+}
+.cs-gborder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgba(96, 165, 250, 0.55), rgba(129, 140, 248, 0.15) 40%, rgba(34, 211, 238, 0.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Motion */
+@keyframes cs-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes cs-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(4%, -3%, 0) scale(1.06); }
+  66% { transform: translate3d(-3%, 3%, 0) scale(0.96); }
+}
+@keyframes cs-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes cs-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cs-shine {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.cs-float { animation: cs-float 6s ease-in-out infinite; }
+.cs-float-slow { animation: cs-float 8s ease-in-out infinite; animation-delay: -2s; }
+.cs-drift { animation: cs-drift 18s ease-in-out infinite; }
+.cs-drift-slow { animation: cs-drift 26s ease-in-out infinite reverse; }
+.cs-marquee { animation: cs-marquee 38s linear infinite; }
+.cs-rise { animation: cs-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.cs-shine {
+  background-image: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  background-size: 200% 100%;
+  animation: cs-shine 3.5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-float, .cs-float-slow, .cs-drift, .cs-drift-slow, .cs-marquee, .cs-rise, .cs-shine { animation: none !important; }
+}
+
+/* Legal document typography (wrapped by LegalLayout) */
+.cs-legal h2 {
+  scroll-margin-top: 110px;
+  position: relative;
+  padding-top: 0.25rem;
+  font-size: 1.45rem !important;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.cs-legal h2::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+  background: linear-gradient(90deg, #2563eb, #22d3ee);
+}
+.cs-legal h3 { scroll-margin-top: 110px; }
+.cs-legal p, .cs-legal li { font-size: 0.95rem; }
+.cs-legal a:not([class*="bg-"]) { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; }
+.dark .cs-legal a:not([class*="bg-"]) { color: #93c5fd; }
+.cs-legal ul { padding-left: 0.25rem; }
+.cs-legal li::marker { color: #3b82f6; }
+.cs-legal > div > section { padding-bottom: 0.25rem; }
+
+/* Extra highlight gradients so section headings are not all blue */
+.cs-text-emerald, .cs-text-sunset, .cs-text-berry, .cs-text-gold {
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cs-text-emerald { background-image: linear-gradient(90deg, #059669, #0d9488, #0891b2); }
+.cs-text-sunset { background-image: linear-gradient(90deg, #f59e0b, #f97316, #ec4899); }
+.cs-text-berry { background-image: linear-gradient(90deg, #e879f9, #c084fc, #f0abfc); }
+.cs-text-gold { background-image: linear-gradient(90deg, #fde68a, #fbbf24, #fcd34d); }

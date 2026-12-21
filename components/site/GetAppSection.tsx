@@ -43,7 +43,7 @@ function InstallModal({ onClose }: { onClose: () => void }) {
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full sm:max-w-[420px] max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)]"
+          className="relative w-full sm:max-w-[420px] max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[var(--surface)] text-[var(--foreground)] border border-[var(--border)]"
         >
           <div className="p-5 sm:p-6">
             <div className="flex items-start justify-between gap-4 mb-2">

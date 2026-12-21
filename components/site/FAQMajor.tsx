@@ -293,7 +293,7 @@ interface FAQItemProps {
 }
 
 const FAQItem = ({ question, content, isOpen, onToggle }: FAQItemProps) => (
-  <div className="group rounded-2xl border border-gray-200/80 dark:border-white/8 bg-white/70 dark:bg-white/3 backdrop-blur-sm transition-all duration-300 hover:shadow-lg hover:shadow-blue-600/5">
+  <div className={`group rounded-2xl border transition-all duration-300 ${isOpen ? "border-violet-200 bg-white shadow-[0_18px_40px_-22px_rgba(109,40,217,0.4)] dark:border-violet-400/25 dark:bg-white/[0.06]" : "border-gray-200/70 bg-white/80 hover:bg-white dark:border-white/[0.07] dark:bg-white/[0.03]"}`}>
     <button
       onClick={onToggle}
       className="flex w-full items-start justify-between gap-4 p-5 text-left"
@@ -304,8 +304,8 @@ const FAQItem = ({ question, content, isOpen, onToggle }: FAQItemProps) => (
       <span
         className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
           isOpen
-            ? "bg-primary text-white rotate-45 scale-110"
-            : "bg-gray-100 dark:bg-white/8 text-gray-500 dark:text-gray-400 group-hover:bg-blue-50 dark:group-hover:bg-blue-600/10"
+            ? "bg-blue-600 text-white rotate-45"
+            : "bg-violet-100 text-violet-600 dark:bg-white/10 dark:text-slate-300"
         }`}
       >
         <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -395,13 +395,13 @@ const FAQMajor = ({ showHeader = true }: FAQMajorProps) => {
               onClick={() => handleTabChange(idx)}
               className={`rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 ${
                 activeTab === idx
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-600/25"
-                  : "bg-gray-100 dark:bg-white/6 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-white/10"
+                  ? "bg-[linear-gradient(120deg,#2563eb,#7c3aed)] text-white shadow-lg shadow-violet-600/25"
+                  : "bg-white dark:bg-white/[0.06] text-gray-600 dark:text-gray-300 ring-1 ring-gray-200/80 dark:ring-white/10 hover:ring-violet-300"
               }`}
             >
               {cat.label}
               <span className={`ml-2 rounded-full px-1.5 py-0.5 text-xs ${
-                activeTab === idx ? "bg-black/20 text-white" : "bg-gray-200 dark:bg-white/10 text-gray-500 dark:text-gray-400"
+                activeTab === idx ? "bg-white/20 text-white" : "bg-violet-50 dark:bg-white/10 text-violet-600 dark:text-gray-400"
               }`}>
                 {cat.items.length}
               </span>

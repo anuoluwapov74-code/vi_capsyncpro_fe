@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -129,7 +129,7 @@ export default function LoginPage() {
                 id="email"
                 type="email"
                 {...register("email")}
-                className={`peer w-full border rounded-md px-3 pt-5 pb-2 bg-white dark:bg-[#1e3a5f]/50 focus:outline-none transition-all ${
+                className={`peer w-full border rounded-xl px-3.5 pt-5 pb-2 bg-white dark:bg-white/[0.04] focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 transition-all ${
                   errors.email
                     ? "border-red-500"
                     : "border-gray-300 dark:border-gray-600/50"
@@ -159,7 +159,7 @@ export default function LoginPage() {
                 id="password"
                 type={showPassword ? "text" : "password"}
                 {...register("password")}
-                className={`peer w-full border rounded-md px-3 pt-5 pb-2 bg-white dark:bg-[#1e3a5f]/50 focus:outline-none transition-all ${
+                className={`peer w-full border rounded-xl px-3.5 pt-5 pb-2 bg-white dark:bg-white/[0.04] focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 transition-all ${
                   errors.password
                     ? "border-red-500"
                     : "border-gray-300 dark:border-gray-600/50"
@@ -202,7 +202,7 @@ export default function LoginPage() {
             <Button
               disabled={loading}
               type="submit"
-              className="w-full py-6 bg-blue-800 hover:bg-blue-700 text-white rounded-md"
+              className="w-full py-6 bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25 text-white rounded-xl"
             >
               {!loading ? (
                 <span>Login</span>
@@ -223,7 +223,7 @@ export default function LoginPage() {
             {/* Google Button */}
             <button
               type="button"
-              className="w-full flex items-center justify-center gap-3 py-3 border border-gray-300 dark:border-gray-600/50 rounded-md bg-white dark:bg-[#1e3a5f]/50 hover:bg-gray-50 dark:hover:bg-[#1e3a5f]/80 transition-all"
+              className="w-full flex items-center justify-center gap-3 py-3 border border-gray-300 dark:border-gray-600/50 rounded-xl bg-white dark:bg-white/[0.04] hover:bg-gray-50 dark:hover:bg-[#1e3a5f]/80 transition-all"
             >
               <svg width="20" height="20" viewBox="0 0 24 24">
                 <path

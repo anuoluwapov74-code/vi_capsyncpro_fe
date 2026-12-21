@@ -123,12 +123,11 @@ export default function Home() {
         <StatsSection />
         <HowItWorks />
         <WhyChooseUs />
-        <TradersSection />
         <FeaturesSection />
+        <TradersSection />
+        <TrustSection />
         <WhatYouCanCopy />
         <FAQSection />
-        {/* <TeamSection /> */}
-        <TrustSection />
         <CTASection />
         <LiquidityProvidersSection />
         <Footer />

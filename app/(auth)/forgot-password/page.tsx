@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -85,7 +85,7 @@ export default function ForgotPasswordPage() {
 
           <div className="pt-4">
             <Link href="/login">
-              <Button className="w-full p-5 bg-blue-800 hover:bg-blue-700">
+              <Button className="w-full p-5 bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25">
                 Back to Login
               </Button>
             </Link>
@@ -149,7 +149,7 @@ export default function ForgotPasswordPage() {
               id="email"
               type="email"
               {...register("email")}
-              className={`peer w-full border rounded-md px-3 pt-5 pb-2 bg-white dark:bg-[#1e3a5f]/50 text-black dark:text-white focus:outline-none transition-all ${
+              className={`peer w-full border rounded-xl px-3.5 pt-5 pb-2 bg-white dark:bg-white/[0.04] text-black dark:text-white focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 transition-all ${
                 errors.email
                   ? "border-red-500"
                   : "border-gray-300 dark:border-gray-600/50"
@@ -176,7 +176,7 @@ export default function ForgotPasswordPage() {
           <Button
             disabled={loading}
             type="submit"
-            className="w-full py-6 bg-blue-800 hover:bg-blue-700 text-white rounded-md"
+            className="w-full py-6 bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25 text-white rounded-xl"
           >
             {!loading ? (
               <span>Send Reset Link</span>

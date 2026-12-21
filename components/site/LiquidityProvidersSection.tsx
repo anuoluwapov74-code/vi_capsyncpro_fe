@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
 
@@ -196,8 +196,8 @@ const LiquidityProvidersSection = () => {
   };
 
   const LogoItem = ({ name }: { name: string }) => (
-    <div className="flex-shrink-0 px-3 md:px-[15px] py-5 md:py-5">
-      <div className="w-[170px] md:w-[250px] h-[50px] md:h-[80px] bg-white rounded-[10px] flex items-center justify-center transition-all duration-400 hover:shadow-lg relative overflow-hidden">
+    <div className="flex-shrink-0 px-2.5 py-2.5 md:px-3 md:py-3">
+      <div className="relative flex h-[50px] w-[170px] items-center justify-center overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-15px_rgba(0,0,0,0.6)] ring-1 ring-white/20 transition-all duration-300 md:h-[80px] md:w-[250px]">
         <div
           className="absolute top-1/2 left-1/2 w-[210px] h-[40px] -translate-x-1/2 -translate-y-1/2 md:scale-100 scale-[0.62]"
           style={{
@@ -212,82 +212,74 @@ const LiquidityProvidersSection = () => {
   );
 
   return (
-    <section
-      id="liquidity-providers"
-      className="py-8 md:py-14 relative"
-      style={{
-        background:
-          "linear-gradient(135deg, #0a1628 0%, #1e3a5f 50%, #1e3a8a 100%)",
-      }}
-    >
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-6 md:mb-8">
-          <h2 className="text-3xl md:text-5xl lg:text-[52px] font-medium mb-4 bg-gradient-to-r from-[#a0762f] via-[#dec481] to-[#a0762f] bg-clip-text text-transparent inline-block">
-            LIQUIDITY PROVIDERS
+    <section id="liquidity-providers" className="relative overflow-hidden bg-[#0a1433] py-16 text-white lg:py-24">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="cs-drift absolute -left-32 top-0 h-[28rem] w-[28rem] rounded-full bg-blue-600/30 blur-[130px]" />
+        <div className="cs-drift-slow absolute -right-24 bottom-0 h-[26rem] w-[26rem] rounded-full bg-amber-500/15 blur-[130px]" />
+        <div className="cs-grid-dark absolute inset-0" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-10 max-w-3xl text-center lg:mb-12">
+          <span className="inline-flex items-center gap-2 rounded-full bg-amber-400/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-200 ring-1 ring-inset ring-amber-300/25">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+            Institutional depth
+          </span>
+          <h2 className="mt-5 bg-gradient-to-r from-[#c9a24a] via-[#f3dc9b] to-[#c9a24a] bg-clip-text text-3xl font-bold tracking-tight text-transparent md:text-5xl lg:text-[3.25rem]">
+            Liquidity Providers
           </h2>
-          <h5 className="text-white text-base md:text-lg lg:text-xl opacity-90">
-            CapsyncPro currently has a variety of liquidity providers, including
-            but not limited to:
-          </h5>
+          <p className="mt-4 text-base text-slate-300 md:text-lg">
+            CapsyncPro currently has a variety of liquidity providers, including but not limited to:
+          </p>
         </div>
+      </div>
 
-        <div
-          className="overflow-hidden"
-          style={{
-            maskImage:
-              "linear-gradient(90deg, rgba(255,255,255,0.25) 0%, rgb(255,255,255) 25%, rgb(255,255,255) 75%, rgba(255,255,255,0.25) 100%)",
-            WebkitMaskImage:
-              "linear-gradient(90deg, rgba(255,255,255,0.25) 0%, rgb(255,255,255) 25%, rgb(255,255,255) 75%, rgba(255,255,255,0.25) 100%)",
-          }}
-        >
-          {/* Row 1 - Left to Right */}
-          <div className="overflow-hidden mb-0">
-            <div ref={row1Ref} className="flex">
-              {[...row1Logos, ...row1Logos].map((logo, index) => (
-                <LogoItem key={`row1-${index}`} name={logo} />
-              ))}
-            </div>
+      <div
+        className="relative overflow-hidden"
+        style={{
+          maskImage: "linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%)",
+        }}
+      >
+        <div className="overflow-hidden">
+          <div ref={row1Ref} className="flex">
+            {[...row1Logos, ...row1Logos].map((logo, index) => (
+              <LogoItem key={`row1-${index}`} name={logo} />
+            ))}
           </div>
-
-          {/* Row 2 - Right to Left */}
-          <div className="overflow-hidden mb-0">
-            <div ref={row2Ref} className="flex flex-row-reverse">
-              {[...row2Logos, ...row2Logos].map((logo, index) => (
-                <LogoItem key={`row2-${index}`} name={logo} />
-              ))}
-            </div>
+        </div>
+        <div className="overflow-hidden">
+          <div ref={row2Ref} className="flex flex-row-reverse">
+            {[...row2Logos, ...row2Logos].map((logo, index) => (
+              <LogoItem key={`row2-${index}`} name={logo} />
+            ))}
           </div>
-
-          {/* Row 3 - Left to Right */}
-          <div className="overflow-hidden">
-            <div ref={row3Ref} className="flex">
-              {[...row3Logos, ...row3Logos].map((logo, index) => (
-                <LogoItem key={`row3-${index}`} name={logo} />
-              ))}
-            </div>
+        </div>
+        <div className="overflow-hidden">
+          <div ref={row3Ref} className="flex">
+            {[...row3Logos, ...row3Logos].map((logo, index) => (
+              <LogoItem key={`row3-${index}`} name={logo} />
+            ))}
           </div>
         </div>
       </div>
 
-      {/* CTA Section */}
-      <div className="container mx-auto px-4 mt-8 md:mt-12">
-        <div className="text-center">
-          <h2 className="text-2xl md:text-4xl font-bold text-white mb-3">
-            Instant account opening &amp; funding
-          </h2>
-          <h5 className="text-lg md:text-xl text-white/80 mb-8">
-            Trade within minutes!
-          </h5>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <div className="relative mx-auto mt-12 max-w-5xl px-4 sm:px-6 lg:mt-16 lg:px-8">
+        <div className="flex flex-col items-center justify-between gap-6 rounded-3xl border border-white/10 bg-white/[0.05] p-7 text-center backdrop-blur-md md:flex-row md:p-9 md:text-left">
+          <div>
+            <h3 className="text-2xl font-bold text-white md:text-3xl">Instant account opening &amp; funding</h3>
+            <p className="mt-2 text-base text-slate-300 md:text-lg">Trade within minutes!</p>
+          </div>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <a
               href="/register"
-              className="px-8 py-3 bg-linear-to-r from-blue-600 to-blue-700 text-white rounded-full font-semibold hover:shadow-xl hover:shadow-blue-600/25 transition-all duration-300 hover:-translate-y-0.5 text-sm"
+              className="rounded-full bg-blue-600 px-8 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-500"
             >
               Get Started
             </a>
             <a
               href="/login"
-              className="px-8 py-3 border border-white/20 text-white rounded-full font-semibold hover:bg-white/10 hover:border-white/40 transition-all duration-300 text-sm"
+              className="rounded-full border border-white/20 px-8 py-3 text-center text-sm font-semibold text-white transition-all duration-300 hover:border-white/40 hover:bg-white/10"
             >
               Trade Now
             </a>

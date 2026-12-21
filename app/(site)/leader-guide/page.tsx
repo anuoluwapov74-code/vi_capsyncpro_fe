@@ -1,8 +1,9 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 import Link from "next/link";
 import PagePreloader from "@/components/PagePreloader";
+import DocLayout from "@/components/site/DocLayout";
 
 export const metadata: Metadata = {
   title: "Leader Trader Guide — CapsyncPro",
@@ -20,15 +21,7 @@ export default function LeaderGuide() {
     <PagePreloader>
       <Navbar />
       <main className="pt-16 lg:pt-20">
-        <div className="max-w-4xl mx-auto px-6 py-12 lg:py-20">
-          <div className="mb-12">
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-              Leader Guide
-            </h1>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">
-              Your complete guide to becoming a successful signal leader on CapsyncPro
-            </p>
-          </div>
+        <DocLayout eyebrow="Resources" accent="cyan" variant="aurora" title="Leader" highlight="Guide" subtitle="Your complete guide to becoming a successful signal leader on CapsyncPro" related={[{ label: "Leader Program", href: "/leader" }, { label: "User Guide", href: "/user-guide" }, { label: "AutoGuard™", href: "/autoguard" }]}>
           <div className="space-y-12">
             {/* What is a Leader */}
             <section>
@@ -253,7 +246,7 @@ export default function LeaderGuide() {
             </section>
 
             {/* CTA */}
-            <section className="bg-gray-100 dark:bg-gray-900 rounded-2xl p-8 border-2 border-gray-200 dark:border-gray-800">
+            <section className="relative overflow-hidden rounded-3xl p-8 ring-1 ring-inset ring-blue-100 bg-[linear-gradient(135deg,#eff6ff_0%,#f5f3ff_100%)] dark:ring-white/10 dark:bg-[linear-gradient(135deg,rgba(37,99,235,0.14)_0%,rgba(124,58,237,0.12)_100%)]">
               <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-4">
                 Start Leading Today
               </h2>
@@ -271,7 +264,7 @@ export default function LeaderGuide() {
               </div>
             </section>
           </div>
-        </div>
+        </DocLayout>
         <Footer />
       </main>
     </PagePreloader>

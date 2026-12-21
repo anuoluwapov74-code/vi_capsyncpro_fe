@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -132,7 +132,7 @@ function VerifyEmailContent() {
               value={digit}
               onChange={(e) => handleChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
-              className="w-14 h-14 text-center text-2xl font-bold border-2 rounded-lg bg-white dark:bg-[#1e3a5f]/50 border-gray-300 dark:border-gray-600/50 text-gray-900 dark:text-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/30 transition-all"
+              className="w-14 h-14 text-center text-2xl font-bold border-2 rounded-lg bg-white dark:bg-white/[0.04] border-gray-300 dark:border-gray-600/50 text-gray-900 dark:text-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/30 transition-all"
             />
           ))}
         </div>
@@ -140,7 +140,7 @@ function VerifyEmailContent() {
         <Button
           onClick={handleVerify}
           disabled={loading}
-          className="w-full py-6 bg-blue-800 hover:bg-blue-700 text-white rounded-md"
+          className="w-full py-6 bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25 text-white rounded-xl"
         >
           {!loading ? (
             <span>Verify Email</span>

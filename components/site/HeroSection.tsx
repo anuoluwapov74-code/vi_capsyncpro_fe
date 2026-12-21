@@ -1,133 +1,98 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
-import { useTheme } from "next-themes";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import {
+  BarChart3,
+  Clock3,
+  Globe2,
+  Repeat,
+  ShieldCheck,
+  ShieldHalf,
+  SlidersHorizontal,
+  TrendingUp,
+  Users,
+  UsersRound,
+} from "lucide-react";
 
-// Particles Background Component
-const ParticlesBackground = () => {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const { theme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  const animationRef = useRef<number | null>(null);
+/* Hero images. Swap these two files to change the photo:
+   mobile is portrait (1024x1536), desktop is landscape (1672x941). */
+const HERO_IMAGE_MOBILE = "/images/site/hero-mobile.png";
+const HERO_IMAGE_DESKTOP = "/images/site/hero-desktop.png";
+
+/* Integrations badge: one platform name at a time, fade + slide. */
+const INTEGRATION_PLATFORMS = ["E-Trade", "WEBULL", "Think or Swim", "Schwab", "TradeStation", "Interactive Brokers"];
+
+function IntegrationsBadge() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [animating, setAnimating] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const interval = setInterval(() => {
+      setAnimating(true);
+      setTimeout(() => {
+        setActiveIndex((prev) => (prev + 1) % INTEGRATION_PLATFORMS.length);
+        setAnimating(false);
+      }, 400);
+    }, 3000);
+    return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    if (!mounted) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const particles: Particle[] = [];
-    const particleCount = 80;
-    const connectionDistance = 150;
-
-    const isDark = theme === "dark";
-    const particleColor = isDark
-      ? "rgba(59, 130, 246, 0.6)"
-      : "rgba(29, 78, 216, 0.5)";
-    const connectionColor = isDark
-      ? "rgba(39, 174, 96,"
-      : "rgba(30, 132, 73,";
-
-    class Particle {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      radius: number;
-
-      constructor(canvas: HTMLCanvasElement) {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.5;
-        this.vy = (Math.random() - 0.5) * 0.5;
-        this.radius = Math.random() * 2 + 1;
-      }
-
-      update(canvas: HTMLCanvasElement) {
-        this.x += this.vx;
-        this.y += this.vy;
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-      }
-
-      draw(ctx: CanvasRenderingContext2D) {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = particleColor;
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle(canvas));
-    }
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles.forEach((particle, i) => {
-        particle.update(canvas);
-        particle.draw(ctx);
-
-        particles.slice(i + 1).forEach((otherParticle) => {
-          const dx = particle.x - otherParticle.x;
-          const dy = particle.y - otherParticle.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < connectionDistance) {
-            ctx.beginPath();
-            ctx.moveTo(particle.x, particle.y);
-            ctx.lineTo(otherParticle.x, otherParticle.y);
-            ctx.strokeStyle = `${connectionColor}${
-              0.2 * (1 - distance / connectionDistance)
-            })`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        });
-      });
-
-      animationRef.current = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    const handleResize = () => {
-      if (canvas) {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-    };
-  }, [mounted, theme]);
-
-  if (!mounted) return null;
-
   return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none"
-      style={{ background: "transparent" }}
-    />
+    <div className="inline-flex max-w-full items-center gap-2 overflow-hidden whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-medium text-white backdrop-blur-md sm:h-[50px] sm:px-5 sm:text-[13px]">
+      <TrendingUp className="h-4 w-4 shrink-0 text-cyan-300" strokeWidth={1.8} />
+      <span className="whitespace-nowrap">Integrates with:</span>
+      <span
+        className={`inline-block font-semibold transition-all duration-300 ${
+          animating ? "translate-y-2 opacity-0" : "translate-y-0 opacity-100"
+        }`}
+      >
+        {INTEGRATION_PLATFORMS[activeIndex]}
+      </span>
+    </div>
   );
-};
+}
+
+const FEATURES = [
+  { Icon: Repeat, title: "Automatic trade copying", desc: "Same entries and exits as the trader" },
+  { Icon: SlidersHorizontal, title: "Position sizing for your account", desc: "Trades scale to your account balance" },
+  { Icon: ShieldCheck, title: "Less day-to-day management", desc: "Stay invested without watching every move" },
+];
+
+/* Trust strip items. Kept to product facts only (no user counts or licences). */
+const MARQUEE = [
+  { Icon: ShieldCheck, title: "AutoGuard™", sub: "Built-in risk protection" },
+  { Icon: UsersRound, title: "Copy Top Leaders", sub: "Automatically" },
+  { Icon: Clock3, title: "Real-time execution", sub: "Every entry and exit" },
+  { Icon: BarChart3, title: "Stocks, ETFs & Options", sub: "Single and multi-leg" },
+  { Icon: Globe2, title: "Futures & Contracts", sub: "One copy trading account" },
+  { Icon: Users, title: "Verified Leaders", sub: "Public track records" },
+  { Icon: ShieldHalf, title: "Stop anytime", sub: "Full control of your capital" },
+];
+
+function HeroMarquee() {
+  return (
+    <div
+      className="relative z-10 mt-auto w-full overflow-hidden border-y border-white/20 bg-[linear-gradient(90deg,rgba(59,130,246,0.16)_0%,rgba(99,102,241,0.12)_50%,rgba(59,130,246,0.16)_100%)] backdrop-blur-md"
+      aria-label="Why investors choose CapsyncPro"
+    >
+      <div className="cs-marquee flex w-max py-3 sm:py-3.5">
+        {[...MARQUEE, ...MARQUEE].map(({ Icon, title, sub }, k) => (
+          <div
+            key={k}
+            aria-hidden={k >= MARQUEE.length}
+            className="flex items-center gap-2 whitespace-nowrap border-r border-white/20 px-6 sm:gap-2.5 sm:px-8"
+          >
+            <Icon className="h-4 w-4 shrink-0 text-cyan-300 sm:h-[18px] sm:w-[18px]" strokeWidth={1.5} />
+            <span className="text-[12px] font-semibold text-white sm:text-[13.5px]">{title}</span>
+            <span className="text-[12px] text-slate-300/70 sm:text-[13.5px]">{sub}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const ticks = [
   { sym: "AAPL",  val: "$214.38", change: "2.74%", up: true  },
@@ -142,303 +107,137 @@ const ticks = [
   { sym: "JPM",   val: "$224.60", change: "0.31%", up: false },
 ];
 
+/* Stock ticker tape directly under the navbar. */
 const TickerTape = () => (
   <div className="ticker-tape relative z-10 py-2.5">
     <div className="ticker-inner">
       {[...ticks, ...ticks].map((tick, i) => (
         <React.Fragment key={i}>
-          <span className="inline-flex items-center gap-1.5 text-[0.72rem] font-mono">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[0.72rem]">
             <span className="font-semibold text-[#bfdbfe]">{tick.sym}</span>
             <span className="text-white/70">{tick.val}</span>
-            <span className={tick.up ? "text-[#2ecc71]" : "text-[#ff6b5b]"}>
-              {tick.up ? "▲" : "▼"}{tick.change}
+            <span className={tick.up ? "text-[#34d399]" : "text-[#fb7185]"}>
+              {tick.up ? "\u25B2" : "\u25BC"}
+              {tick.change}
             </span>
           </span>
-          <span className="text-[rgba(59,130,246,0.25)]">|</span>
+          <span className="text-[rgba(96,165,250,0.3)]">|</span>
         </React.Fragment>
       ))}
     </div>
   </div>
 );
 
-const HeroSection = () => {
-  const integrationGroups = [
-    ["TradeStation", "Tastytrade", "Ally Invest"],
-    ["E-Trade", "WEBULL", "Think or Swim", "Schwab"],
-    ["TD Ameritrade", "Interactive Brokers"],
-  ];
-
-  const [activeIndex, setActiveIndex] = React.useState(0);
-  const [animating, setAnimating] = React.useState(false);
-  const [visible, setVisible] = React.useState(false);
-
-  React.useEffect(() => {
-    const timer = setTimeout(() => setVisible(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
-
-  React.useEffect(() => {
-    const interval = setInterval(() => {
-      setAnimating(true);
-      setTimeout(() => {
-        setActiveIndex((prev) => (prev + 1) % integrationGroups.length);
-        setAnimating(false);
-      }, 400);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [integrationGroups.length]);
-
-  return (
-    <section className="relative overflow-hidden lg:min-h-[calc(100vh-80px)]">
-      <ParticlesBackground />
-
-      {/* Radial gradient glow behind hero */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-blue-500/7 dark:bg-blue-500/12 rounded-full blur-[120px] pointer-events-none" />
-
-      {/* Ticker Tape */}
-      <TickerTape />
-
+const HeroSection = () => (
+  <>
+  <TickerTape />
+  <section className="relative flex min-h-[640px] w-full flex-col overflow-hidden bg-[#050816] text-white sm:min-h-[740px] lg:min-h-[710px]">
+    {/* Full-bleed photo backdrop, one image per breakpoint */}
+    <div className="absolute inset-0">
+      <div className="absolute inset-0 lg:hidden">
+        <Image
+          src={HERO_IMAGE_MOBILE}
+          alt="Trader reviewing live charts"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+          style={{ objectPosition: "68% 38%" }}
+        />
+      </div>
+      <div className="absolute inset-0 hidden lg:block">
+        <Image
+          src={HERO_IMAGE_DESKTOP}
+          alt="Trader reviewing live charts"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+          style={{ objectPosition: "62% 50%" }}
+        />
+      </div>
+      {/* Scrim: keeps every line legible over the photo */}
       <div
-        className={`relative z-10 mx-auto max-w-7xl pt-8 px-4 transition-all duration-1000 ${
-          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-        }`}
-      >
-        {/* Integration Badge */}
-        <div className="flex justify-center">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/60 dark:bg-white/[0.06] backdrop-blur-md border border-gray-200/60 dark:border-white/[0.08] px-3 sm:px-4 py-1.5 sm:py-2 text-[9px] sm:text-[10px] md:text-xs font-medium shadow-sm">
-            <span className="flex h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500 animate-pulse" />
-            <span className="text-gray-500 dark:text-gray-400 whitespace-nowrap">
-              Integrates with
-            </span>
-            <span
-              className={`flex items-center gap-1 sm:gap-1.5 transition-all duration-400 ${
-                animating
-                  ? "opacity-0 translate-y-2"
-                  : "opacity-100 translate-y-0"
-              }`}
-            >
-              {integrationGroups[activeIndex].map(
-                (platform: string, index: number) => (
-                  <React.Fragment key={platform}>
-                    <span className="font-semibold text-gray-800 dark:text-white whitespace-nowrap">
-                      {platform}
-                    </span>
-                    {index < integrationGroups[activeIndex].length - 1 && (
-                      <span className="text-gray-300 dark:text-gray-600">
-                        /
-                      </span>
-                    )}
-                  </React.Fragment>
-                ),
-              )}
-            </span>
-          </div>
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(5,8,22,0.82) 0%, rgba(5,8,22,0.40) 28%, rgba(5,8,22,0.55) 62%, rgba(5,8,22,0.94) 100%)",
+        }}
+      />
+      {/* Left wash so the copy column stays readable on wide screens */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[55%] bg-gradient-to-r from-[#050816]/70 to-transparent lg:block" />
+      {/* Bottom fade into the trust strip */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[30%] bg-gradient-to-t from-[#050816] from-10% to-transparent" />
+    </div>
+
+    {/* Content */}
+    <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-8 pt-8 sm:px-8 sm:pb-12 sm:pt-12 lg:px-8 lg:pb-8 lg:pt-14">
+      <div className="flex flex-col items-start text-left lg:max-w-[580px]">
+        <div className="cs-rise mb-3 flex w-full justify-start sm:mb-6">
+          <IntegrationsBadge />
         </div>
 
-        {/* Main Headline */}
-        <div className="mx-auto mt-6 max-w-4xl text-center lg:mt-12">
-          <h1 className="text-[1.5rem] sm:text-[2.25rem] lg:text-[3.1rem] font-bold leading-[1.1] tracking-tight text-gray-900 dark:text-white lg:leading-[1.08]">
-            Copy Futures, Options & Contracts
-            <br />
-            <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
-              with Precision
-            </span>
-          </h1>
+        <h1
+          className="cs-rise w-full min-w-0 text-[36px] font-bold leading-[1.06] tracking-tight drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)] sm:text-[48px] lg:text-[56px] xl:text-[64px]"
+          style={{ animationDelay: "60ms" }}
+        >
+          <span className="block bg-gradient-to-b from-white to-blue-100 bg-clip-text text-transparent">Copy Futures,</span>
+          <span className="block bg-gradient-to-b from-white to-blue-100 bg-clip-text text-transparent">Options &amp;</span>
+          <span className="block bg-gradient-to-b from-blue-300 to-blue-500 bg-clip-text text-transparent">Contracts with</span>
+          <span className="block bg-gradient-to-b from-sky-300 to-blue-500 bg-clip-text text-transparent">Precision.</span>
+        </h1>
 
-          <p className="text-[13px] sm:text-base lg:text-lg mx-auto mt-4 max-w-2xl leading-relaxed text-gray-500 dark:text-gray-400 lg:mt-6">
-            Mirror real-time stock and options trades from top-performing
-            traders. Precision, flexibility, and transparency—straight to your
-            fingertips.
-          </p>
-        </div>
+        <p
+          className="cs-rise mt-2 w-full max-w-[480px] break-words text-[13px] leading-[1.65] text-slate-200 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] sm:mt-5 sm:text-[15px] lg:mt-6 lg:text-[17px]"
+          style={{ animationDelay: "120ms" }}
+        >
+          Copy real-time stock and options trades from top-performing traders and keep your capital working toward
+          your long-term financial goals.
+        </p>
 
-        {/* CTA Buttons */}
-        <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:mt-10">
+        <div
+          className="cs-rise mt-4 flex w-full max-w-[340px] flex-col items-stretch gap-2.5 sm:mt-8 sm:max-w-[560px] sm:flex-row sm:items-center sm:gap-4 lg:mt-10 lg:max-w-none"
+          style={{ animationDelay: "180ms" }}
+        >
+          <Link
+            href="#how-it-works"
+            className="group relative inline-flex h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-blue-600 px-8 text-[14px] font-bold text-white shadow-[0_10px_40px_-8px_rgba(37,99,235,0.8)] transition-all hover:-translate-y-0.5 hover:bg-blue-500 sm:h-[52px] sm:w-auto sm:text-[15px]"
+          >
+            <span aria-hidden className="cs-shine absolute inset-0" />
+            <span className="relative">Explore strategies</span>
+            <span aria-hidden className="relative transition-transform group-hover:translate-x-0.5">&rarr;</span>
+          </Link>
           <Link
             href="/register"
-            className="group w-full sm:w-auto relative overflow-hidden rounded-full bg-[var(--primary)] px-8 py-3 text-center text-sm font-semibold text-white transition-all hover:bg-[var(--primary-hover)] hover:shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5 sm:px-10 sm:py-3.5"
+            className="inline-flex h-11 w-full items-center justify-center rounded-full border border-white/25 bg-white/10 px-8 text-[14px] font-medium text-white backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-white/15 sm:h-[52px] sm:w-auto sm:text-[15px]"
           >
-            <span className="relative z-10">Start Copying Now</span>
-            <span className="absolute inset-0 bg-gradient-to-r from-blue-700 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-          </Link>
-          <Link
-            href="/login"
-            className="w-full sm:w-auto rounded-full border border-gray-300 dark:border-white/20 bg-white/50 dark:bg-white/[0.04] backdrop-blur-sm px-8 py-3 text-center text-sm font-semibold text-gray-700 dark:text-gray-200 transition-all hover:border-[var(--primary)] hover:text-[var(--primary)] dark:hover:border-[var(--primary)] dark:hover:text-[var(--primary)] hover:-translate-y-0.5 sm:px-10 sm:py-3.5"
-          >
-            View Expert Traders
+            Register
           </Link>
         </div>
+      </div>
 
-        {/* Network Illustration */}
-        <div className="relative mx-auto mt-8 w-full max-w-xl lg:mt-14">
-          <HeroMainImage />
+      {/* Feature row */}
+      <div className="cs-rise mt-7 w-full sm:mt-12 lg:mt-10" style={{ animationDelay: "260ms" }}>
+        <div className="mx-auto grid max-w-[340px] grid-cols-3 gap-3 sm:max-w-[680px] sm:gap-8 lg:max-w-[980px] lg:gap-16">
+          {FEATURES.map(({ Icon, title, desc }) => (
+            <div key={title} className="flex flex-col items-center gap-2 sm:gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 backdrop-blur-sm sm:h-12 sm:w-12">
+                <Icon className="h-4 w-4 text-cyan-300 sm:h-5 sm:w-5" strokeWidth={1.6} />
+              </div>
+              <span className="text-center text-[9.5px] font-semibold leading-tight text-slate-100 [text-shadow:0_1px_10px_rgba(0,0,0,0.6)] sm:text-[12.5px] lg:text-[13.5px]">
+                {title}
+              </span>
+              <span className="text-center text-[8.5px] leading-snug text-slate-400 sm:text-[11px] lg:text-[12px]">{desc}</span>
+            </div>
+          ))}
         </div>
       </div>
-    </section>
-  );
-};
-
-// Stat Item Component
-const StatItem = ({ value, label }: { value: string; label: string }) => (
-  <div className="text-center">
-    <div className="text-3xl font-bold text-foreground lg:text-4xl">
-      {value}
     </div>
-    <div className="mt-1 text-sm text-[var(--foreground-muted)] lg:text-base">
-      {label}
-    </div>
-  </div>
-);
 
-// Network Illustration Component
-const HeroMainImage = () => {
-  return (
-    <div className="relative">
-      {/* Hero Main Image -- Cluade, Leave this I will be adding an image here */}
-      <div className="max-w-2xl">
-        <Image
-          src="/images/banner_image.png"
-          alt="Network Illustration"
-          width={1536}
-          height={1024}
-          className="rounded-2xl object-contain hidden dark:block"
-        />
-        <Image
-          src="/images/banner_image_light.png"
-          alt="Network Illustration"
-          width={1536}
-          height={1024}
-          className="rounded-2xl object-contain block dark:hidden"
-        />
-      </div>
-    </div>
-  );
-};
-
-// Avatar Node Component
-interface AvatarNodeProps {
-  size: number;
-  primary?: boolean;
-  gender?: string;
-  hasBeard?: boolean;
-  hasGlasses?: boolean;
-  hairColor?: string;
-  skinTone?: string;
-  bald?: boolean;
-}
-
-const AvatarNode = ({
-  size,
-  primary,
-  gender = "male",
-  hasBeard,
-  hasGlasses,
-  hairColor = "brown",
-  skinTone = "light",
-  bald,
-}: AvatarNodeProps) => {
-  const skinColors: Record<string, string> = {
-    light: "#F5D0C5",
-    medium: "#D4A574",
-    dark: "#8B6914",
-  };
-  const hairColors: Record<string, string> = {
-    brown: "#4A3728",
-    dark: "#1a1a1a",
-    blonde: "#C9A227",
-    red: "#8B3A3A",
-    gray: "#808080",
-  };
-
-  const skin = skinColors[skinTone] || skinColors.light;
-  const hair = bald ? skin : hairColors[hairColor] || hairColors.brown;
-  const showGlasses = primary || hasGlasses;
-
-  return (
-    <div
-      className={`flex items-center justify-center rounded-full bg-[var(--surface)] shadow-sm ${
-        primary
-          ? "ring-4 ring-[var(--primary)] ring-offset-2 ring-offset-[var(--background)]"
-          : "border-2 border-[var(--border)] dark:border-[rgba(59,130,246,0.3)]"
-      }`}
-      style={{ width: size, height: size }}
-    >
-      <svg
-        width={size * 0.7}
-        height={size * 0.7}
-        viewBox="0 0 40 40"
-        fill="none"
-      >
-        <circle cx="20" cy="18" r="10" fill={skin} />
-        {!bald && gender === "male" && (
-          <path
-            d="M10 14 Q10 8, 20 8 Q30 8, 30 14 Q30 10, 20 10 Q10 10, 10 14"
-            fill={hair}
-          />
-        )}
-        {!bald && gender === "female" && (
-          <>
-            <ellipse cx="20" cy="10" rx="10" ry="5" fill={hair} />
-            <ellipse cx="12" cy="16" rx="3" ry="8" fill={hair} />
-            <ellipse cx="28" cy="16" rx="3" ry="8" fill={hair} />
-          </>
-        )}
-        <circle cx="16" cy="17" r="1.5" fill="#1a1a1a" />
-        <circle cx="24" cy="17" r="1.5" fill="#1a1a1a" />
-        {showGlasses && (
-          <>
-            <circle
-              cx="16"
-              cy="17"
-              r="4"
-              fill="none"
-              stroke="#1a1a1a"
-              strokeWidth="1"
-            />
-            <circle
-              cx="24"
-              cy="17"
-              r="4"
-              fill="none"
-              stroke="#1a1a1a"
-              strokeWidth="1"
-            />
-            <line
-              x1="20"
-              y1="17"
-              x2="20"
-              y2="17"
-              stroke="#1a1a1a"
-              strokeWidth="1"
-            />
-          </>
-        )}
-        {hasBeard && gender === "male" && (
-          <ellipse cx="20" cy="24" rx="6" ry="4" fill={hair} opacity="0.7" />
-        )}
-        <path
-          d="M8 38 Q8 30, 20 28 Q32 30, 32 38"
-          fill={primary ? "#3b82f6" : "#1e3a8a"}
-        />
-      </svg>
-    </div>
-  );
-};
-
-const GlobeIcon = ({ className }: { className?: string }) => (
-  <svg
-    className={className}
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-    strokeWidth={2}
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-    />
-  </svg>
+    {/* Moving trust strip along the bottom edge */}
+    <HeroMarquee />
+  </section>
+  </>
 );
 
 export default HeroSection;
